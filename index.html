@@ -45,52 +45,54 @@
       position: relative; z-index: 1;
       min-height: 100vh;
       display: flex; flex-direction: column; align-items: center;
-      padding: 30px 16px 50px;
+      padding: 16px 16px 28px;
     }
 
     .site-title {
       font-family: 'Cinzel', serif;
       font-weight: 900;
-      font-size: clamp(1.3rem, 4vw, 2rem);
+      font-size: clamp(1.25rem, 3vw, 1.75rem);
       background: linear-gradient(135deg, var(--deep-orange), var(--saffron), var(--gold));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
       letter-spacing: 0.06em;
-      margin-bottom: 6px;
+      margin-bottom: 2px;
       text-align: center;
     }
 
     .site-sub {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--deep-orange);
       letter-spacing: 0.18em;
       text-transform: uppercase;
       opacity: 0.75;
-      margin-bottom: 20px;
+      margin-bottom: 12px;
       text-align: center;
     }
 
     .tabs {
       display: flex;
-      background: rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.75);
       border-radius: 12px;
       border: 1.5px solid rgba(255,107,0,0.2);
       padding: 4px;
-      margin-bottom: 24px;
-      width: 100%; max-width: 500px;
+      margin-bottom: 14px;
+      width: 100%; max-width: 620px;
       box-shadow: 0 2px 12px rgba(201,75,0,0.1);
+      gap: 4px;
     }
 
     .tab-btn {
       flex: 1;
-      padding: 9px 0;
+      padding: 8px 6px;
       border: none; background: none;
       font-family: 'Tiro Devanagari Marathi', serif;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       color: #8a5a30;
       cursor: pointer;
       border-radius: 9px;
       transition: all 0.22s ease;
       text-align: center;
+      white-space: nowrap;
     }
 
     .tab-btn.active {
@@ -100,22 +102,31 @@
       font-weight: 700;
     }
 
-    .panel { display: none; width: 100%; max-width: 600px; }
+    .panel { display: none; width: 100%; max-width: 1120px; }
     .panel.active { display: block; }
 
-    .cards { display: flex; flex-direction: column; gap: 12px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 10px;
+      align-items: stretch;
+    }
 
     .card {
       background: var(--card-bg);
-      border-radius: 14px;
+      border-radius: 12px;
       border: 1.5px solid rgba(255,107,0,0.18);
-      box-shadow: var(--shadow);
-      padding: 14px 16px;
-      display: flex; align-items: center; gap: 12px;
+      box-shadow: 0 4px 16px rgba(201,75,0,0.12);
+      padding: 10px 12px;
+      display: flex; align-items: center; gap: 10px;
       backdrop-filter: blur(10px);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
       position: relative; overflow: hidden;
-      animation: cardIn 0.5s ease both;
+      animation: cardIn 0.35s ease both;
+    }
+
+    .card.card-wide {
+      grid-column: 1 / -1;
     }
 
     .card::before {
@@ -126,24 +137,24 @@
     }
 
     @keyframes cardIn {
-      from { opacity:0; transform:translateY(18px); }
+      from { opacity:0; transform:translateY(10px); }
       to   { opacity:1; transform:translateY(0); }
     }
 
-    .card:hover { transform:translateY(-2px); box-shadow:0 12px 36px rgba(201,75,0,0.22); }
+    .card:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(201,75,0,0.2); }
 
     .card-num {
       flex-shrink: 0;
-      width:26px; height:26px; border-radius:50%;
+      width:24px; height:24px; border-radius:50%;
       background: linear-gradient(135deg, var(--saffron), var(--gold));
       color: white;
-      font-family:'Cinzel',serif; font-weight:700; font-size:0.72rem;
+      font-family:'Cinzel',serif; font-weight:700; font-size:0.7rem;
       display:flex; align-items:center; justify-content:center;
-      box-shadow: 0 2px 8px rgba(255,107,0,0.35);
+      box-shadow: 0 2px 6px rgba(255,107,0,0.3);
     }
 
-    .card-body { flex:1; }
-    .card-text { font-size:0.9rem; color:var(--dark); line-height:1.5; }
+    .card-body { flex:1; min-width: 0; }
+    .card-text { font-size:0.86rem; color:var(--dark); line-height:1.42; }
     .card-text-block { font-family: 'Tiro Devanagari Marathi', serif; font-size: 0.85rem; color: #5c3a21; background: rgba(255,107,0,0.04); padding: 8px 12px; border-radius: 6px; margin-top: 6px; border-left: 2px solid var(--gold); white-space: pre-line; }
 
     .copy-btn {
@@ -162,15 +173,16 @@
       fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;
     }
 
-    .q-subnav { display:flex; gap:8px; margin-bottom:20px; }
+    .q-subnav { display:flex; gap:8px; margin-bottom:14px; max-width: 660px; margin-left: auto; margin-right: auto; }
 
     .sub-btn {
-      flex:1; padding:8px 0;
+      flex:1; padding:8px 6px;
       border:1.5px solid rgba(255,107,0,0.25);
-      border-radius:10px; background:none;
+      border-radius:10px; background:rgba(255,255,255,0.6);
       font-family:'Tiro Devanagari Marathi',serif;
-      font-size:0.88rem; color:#8a5a30;
+      font-size:0.86rem; color:#8a5a30;
       cursor:pointer; transition:all 0.2s ease;
+      white-space: nowrap;
     }
 
     .sub-btn.active {
@@ -185,8 +197,10 @@
     .add-question-box {
       background:var(--card-bg); border-radius:14px;
       border:1.5px solid rgba(255,107,0,0.18);
-      box-shadow:var(--shadow); padding:20px;
+      box-shadow:var(--shadow); padding:18px;
       backdrop-filter:blur(10px);
+      max-width: 660px;
+      margin: 0 auto;
     }
 
     .add-question-box label {
@@ -215,7 +229,11 @@
       box-shadow:0 4px 14px rgba(255,107,0,0.35);
     }
 
-    .q-list { display:flex; flex-direction:column; gap:12px; }
+    .q-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 10px;
+    }
 
     .q-card {
       background:var(--card-bg); border-radius:14px;
@@ -224,6 +242,22 @@
       display:flex; align-items:flex-start; gap:10px;
       backdrop-filter:blur(10px);
       position:relative; overflow:hidden;
+    }
+
+    .q-card-text {
+      flex: 1;
+      font-size: 0.9rem;
+      color: var(--dark);
+      line-height: 1.5;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: #8a5a30;
+      background: var(--card-bg);
+      border-radius: 14px;
+      border: 1.5px dashed rgba(255,107,0,0.25);
     }
 
     .q-card::before {
@@ -242,9 +276,289 @@
       font-size:0.7rem; font-weight:700; cursor:pointer;
     }
 
+    .edit-btn {
+      flex-shrink:0;
+      padding:6px 11px;
+      background:rgba(255,107,0,0.1);
+      border:1px solid rgba(255,107,0,0.3);
+      border-radius:8px;
+      color:var(--deep-orange);
+      font-family:'Cinzel',serif;
+      font-size:0.7rem; font-weight:700; cursor:pointer;
+      transition: all 0.2s ease;
+    }
+
+    .edit-btn:hover { background: var(--saffron); color: white; border-color: var(--saffron); }
+
     .delete-btn {
       flex-shrink:0; background:none; border:none;
       color:#c0392b; cursor:pointer; padding:4px;
+    }
+
+    /* DAILY QUESTIONS STYLES */
+    .daily-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+      max-width: 660px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .daily-time-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .time-tab-btn {
+      flex: 1;
+      padding: 8px 8px;
+      border: 1.5px solid rgba(255,107,0,0.25);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.75);
+      font-family: 'Tiro Devanagari Marathi', serif;
+      font-size: 0.85rem;
+      color: #8a5a30;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .time-tab-btn.active {
+      background: linear-gradient(135deg, var(--saffron), var(--gold));
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 3px 10px rgba(255,107,0,0.3);
+      font-weight: 700;
+    }
+
+    .daily-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      flex: 1;
+      min-width: 100px;
+      padding: 6px 10px;
+      border: 1.5px solid rgba(255,107,0,0.22);
+      border-radius: 9px;
+      background: rgba(255,255,255,0.65);
+      font-family: 'Tiro Devanagari Marathi', serif;
+      font-size: 0.8rem;
+      color: #8a5a30;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .filter-btn.active {
+      background: var(--deep-orange);
+      color: white;
+      border-color: var(--deep-orange);
+      box-shadow: 0 2px 8px rgba(201,75,0,0.25);
+      font-weight: 700;
+    }
+
+    .daily-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+      gap: 10px;
+      align-items: start;
+    }
+
+    .daily-list.single-view {
+      grid-template-columns: minmax(0, 680px);
+      justify-content: center;
+    }
+
+    .daily-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      border: 1.5px solid rgba(255,107,0,0.18);
+      box-shadow: 0 4px 16px rgba(201,75,0,0.12);
+      padding: 11px 13px 11px 17px;
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .daily-card::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+      background: linear-gradient(180deg, var(--saffron), var(--gold));
+    }
+
+    .daily-card.is-today {
+      border-color: var(--saffron);
+      box-shadow: 0 6px 22px rgba(255,107,0,0.22);
+    }
+
+    .daily-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .daily-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-grantha {
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-weight: 700;
+      background: rgba(255,107,0,0.12);
+      color: var(--deep-orange);
+    }
+
+    .badge-grantha.swami {
+      background: rgba(255,179,71,0.24);
+      color: #8a4300;
+    }
+
+    .badge-meta {
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 20px;
+      background: rgba(26,10,0,0.06);
+      color: #5c3a21;
+    }
+
+    .badge-today {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 20px;
+      background: #2e7d32;
+      color: white;
+      font-weight: 700;
+    }
+
+    .badge-edited {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 20px;
+      background: #1565c0;
+      color: white;
+    }
+
+    .daily-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .daily-msg {
+      font-size: 0.85rem;
+      color: var(--dark);
+      line-height: 1.5;
+      white-space: pre-wrap;
+      background: rgba(255,248,238,0.8);
+      border: 1px solid rgba(255,107,0,0.12);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+
+    .daily-answer {
+      margin-top: 7px;
+      display: inline-block;
+      font-size: 0.78rem;
+      color: #5c3a21;
+      background: rgba(255,179,71,0.18);
+      border-left: 3px solid var(--saffron);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .cards, .q-list, .daily-list { grid-template-columns: 1fr; }
+      .daily-time-tabs { flex-wrap: wrap; }
+      .tab-btn { font-size: 0.78rem; padding: 7px 4px; }
+    }
+
+    .daily-edit-form {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(255,248,238,0.95);
+      border: 1.5px solid rgba(255,107,0,0.25);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .daily-edit-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .daily-edit-row > div { flex: 1; }
+
+    .daily-edit-form label {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--deep-orange);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .daily-edit-form input,
+    .daily-edit-form textarea {
+      width: 100%;
+      border: 1.5px solid rgba(255,107,0,0.25);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: 'Tiro Devanagari Marathi', serif;
+      font-size: 0.88rem;
+      color: var(--dark);
+      background: white;
+      outline: none;
+    }
+
+    .daily-edit-form textarea { min-height: 78px; resize: vertical; }
+
+    .daily-edit-btns {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .save-btn {
+      padding: 7px 14px;
+      background: linear-gradient(135deg, var(--saffron), var(--gold));
+      border: none; border-radius: 8px;
+      color: white; font-family: 'Cinzel', serif;
+      font-size: 0.74rem; font-weight: 700; cursor: pointer;
+    }
+
+    .cancel-btn {
+      padding: 7px 12px;
+      background: rgba(26,10,0,0.08);
+      border: none; border-radius: 8px;
+      color: #5c3a21; font-family: 'Cinzel', serif;
+      font-size: 0.74rem; font-weight: 700; cursor: pointer;
+    }
+
+    .reset-btn {
+      padding: 7px 12px;
+      background: rgba(192,57,43,0.1);
+      border: 1px solid rgba(192,57,43,0.25);
+      border-radius: 8px;
+      color: #c0392b; font-family: 'Cinzel', serif;
+      font-size: 0.74rem; font-weight: 700; cursor: pointer;
+      margin-right: auto;
     }
 
     .modal-overlay {
@@ -315,6 +629,7 @@
     <button class="tab-btn active" id="tab-seva" onclick="switchTab('seva')">Seva Poll</button>
     <button class="tab-btn" id="tab-vishesh" onclick="switchTab('vishesh')">विशेष सेवा</button>
     <button class="tab-btn" id="tab-question" onclick="switchTab('question')">Question</button>
+    <button class="tab-btn" id="tab-daily" onclick="switchTab('daily')">Daily Questions</button>
   </div>
 
   <!-- SEVA POLL PANEL -->
@@ -388,12 +703,12 @@
       </div>
 
 
-    <div class="card">
+    <div class="card card-wide">
   <div class="card-num">५</div>
   <div class="card-body">
     <p class="card-text">
-      🚩१) श्री मल्हारी मार्तंडाचा बीजयुक्त मंत्र : ॐ ऱ्हीं भ्रूं त्रूं स्त्रूं ऱ्हूं ध्रूं प्रियाणानंद गंगामहालसाभ्यां सहिताय श्रीमार्तंडभैरवरूपाय श्रीमल्लारये नमः । भ्रूं ध्रूं ऱ्हूं स्त्रूं त्रूं भ्रूं ऱ्हीं ।। (21 वेळा )<br><br>
-      🚩२) श्री मल्हारी मार्तंड मंत्र : श्री गंगा संहिताय मणिमल्लहराय नमः ।। (21 वेळा )<br><br>
+      🚩१) श्री मल्हारी मार्तंडाचा बीजयुक्त मंत्र : ॐ ऱ्हीं भ्रूं त्रूं स्त्रूं ऱ्हूं ध्रूं प्रियाणानंद गंगामहालसाभ्यां सहिताय श्रीमार्तंडभैरवरूपाय श्रीमल्लारये नमः । भ्रूं ध्रूं ऱ्हूं स्त्रूं त्रूं भ्रूं ऱ्हीं ।। (21 वेळा )<br>
+      🚩२) श्री मल्हारी मार्तंड मंत्र : श्री गंगा संहिताय मणिमल्लहराय नमः ।। (21 वेळा )<br>
       🚩३) श्री मल्हारी गायत्री मंत्र : ॐ अश्वारूढाय विद्महे । म्हाळसाकांताय धीमही । तन्नो मल्हारी प्रचोदयात् ।। (21 वेळा )
     </p>
   </div>
@@ -487,9 +802,8 @@
           <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
         </button>
       </div>
-
-
-
+    </div>
+  </div>
 
   <!-- QUESTION PANEL -->
   <div class="panel" id="panel-question">
@@ -507,6 +821,23 @@
     <div class="sub-panel" id="sub-view">
       <div class="q-list" id="q-list"></div>
     </div>
+  </div>
+
+  <!-- DAILY QUESTIONS PANEL -->
+  <div class="panel" id="panel-daily">
+    <div class="daily-controls">
+      <div class="daily-time-tabs">
+        <button class="time-tab-btn active" id="dtime-today" onclick="setDailyTimeTab('today')">Today's Question</button>
+        <button class="time-tab-btn" id="dtime-prev" onclick="setDailyTimeTab('prev')">Previous Questions</button>
+        <button class="time-tab-btn" id="dtime-future" onclick="setDailyTimeTab('future')">Future Questions</button>
+      </div>
+      <div class="daily-filters">
+        <button class="filter-btn active" id="filter-all" onclick="setDailyFilter('all')">सर्व</button>
+        <button class="filter-btn" id="filter-durga" onclick="setDailyFilter('durga')">दूर्गा सप्तशती</button>
+        <button class="filter-btn" id="filter-swami" onclick="setDailyFilter('swami')">स्वामी चरित्र</button>
+      </div>
+    </div>
+    <div class="daily-list" id="daily-list"></div>
   </div>
 </div>
 
@@ -544,13 +875,20 @@
 
 <div class="toast" id="toast"></div>
 
+<script src="questions.js"></script>
 <script>
   const LS_KEY = 'swami_questions_v1';
-  const SEED_QUESTIONS = [
-    "श्री स्वामी चरित्र सारामृत या ग्रंथात लेखक कै. विष्णू बळवंत थोरात यांनी वर्णन केल्याप्रमाणे श्री स्वामी समर्थ महाराज बडोद्यास येण्यास नाही का म्हणाले होते?",
-    "श्री स्वामी समर्थ महाराजांनी अक्कलकोटात किती वर्षे वास्तव्य केले?",
-    "श्री स्वामी समर्थ महाराजांचे मूळ नाव काय होते असे सांगितले जाते?"
-  ];
+  const DAILY_EDITS_KEY = 'daily_questions_edits_v1';
+  const FALLBACK_SEEDS = (typeof SEED_QUESTIONS !== 'undefined') ? SEED_QUESTIONS : [];
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
 
   // --- DATE LOGIC ---
   function getTodayFormatted() {
@@ -559,6 +897,14 @@
     const m = today.getMonth() + 1;
     const y = today.getFullYear();
     return `${d}/${m}/${y}`;
+  }
+
+  function getTodayDotFormatted() {
+    const today = new Date();
+    const d = String(today.getDate()).padStart(2, '0');
+    const m = String(today.getMonth() + 1).padStart(2, '0');
+    const y = today.getFullYear();
+    return `${d}.${m}.${y}`;
   }
 
   window.addEventListener('DOMContentLoaded', () => {
@@ -581,7 +927,7 @@
     try {
       const raw = localStorage.getItem(LS_KEY);
       if (raw) return JSON.parse(raw);
-      const data = SEED_QUESTIONS.map((q, i) => ({ id: Date.now() + i, text: q }));
+      const data = FALLBACK_SEEDS.map((q, i) => ({ id: Date.now() + i, text: q }));
       saveQuestions(data);
       return data;
     } catch(e) { return []; }
@@ -595,12 +941,15 @@
     document.getElementById('tab-seva').classList.toggle('active', tab === 'seva');
     document.getElementById('tab-vishesh').classList.toggle('active', tab === 'vishesh');
     document.getElementById('tab-question').classList.toggle('active', tab === 'question');
+    document.getElementById('tab-daily').classList.toggle('active', tab === 'daily');
     
     document.getElementById('panel-seva').classList.toggle('active', tab === 'seva');
     document.getElementById('panel-vishesh').classList.toggle('active', tab === 'vishesh');
     document.getElementById('panel-question').classList.toggle('active', tab === 'question');
+    document.getElementById('panel-daily').classList.toggle('active', tab === 'daily');
     
     if (tab === 'question') renderQuestions();
+    if (tab === 'daily') renderDailyQuestions();
   }
 
   function switchSub(sub) {
@@ -622,6 +971,7 @@
     showToast('✓ Question added!');
   }
 
+  let editingCustomId = null;
   function renderQuestions() {
     const list = document.getElementById('q-list');
     const qs = loadQuestions();
@@ -629,19 +979,255 @@
       list.innerHTML = '<div class="empty-state">No questions added yet.</div>';
       return;
     }
-    list.innerHTML = qs.map(q => `
+    list.innerHTML = qs.map(q => {
+      if (editingCustomId === q.id) {
+        return `
+        <div class="q-card" style="flex-direction:column; align-items:stretch;">
+          <textarea id="edit-custom-q-${q.id}" style="width:100%; min-height:80px; border:1.5px solid rgba(255,107,0,0.3); border-radius:8px; padding:8px; font-family:'Tiro Devanagari Marathi',serif; font-size:0.9rem;">${escapeHtml(q.text)}</textarea>
+          <div style="display:flex; gap:8px; justify-content:flex-end;">
+            <button class="cancel-btn" onclick="cancelEditCustom()">Cancel</button>
+            <button class="save-btn" onclick="saveEditCustom(${q.id})">Save</button>
+          </div>
+        </div>`;
+      }
+      return `
       <div class="q-card">
-        <div class="q-card-text">${q.text}</div>
+        <div class="q-card-text">${escapeHtml(q.text)}</div>
         <button class="use-btn" onclick="openModal(${q.id})">Use</button>
+        <button class="edit-btn" onclick="startEditCustom(${q.id})">Edit</button>
         <button class="delete-btn" onclick="deleteQuestion(${q.id})">
           <svg viewBox="0 0 24 24" style="width:15px; height:15px; stroke:currentColor; fill:none; stroke-width:2;"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
         </button>
-      </div>`).join('');
+      </div>`;
+    }).join('');
+  }
+
+  function startEditCustom(id) {
+    editingCustomId = id;
+    renderQuestions();
+  }
+
+  function cancelEditCustom() {
+    editingCustomId = null;
+    renderQuestions();
+  }
+
+  function saveEditCustom(id) {
+    const ta = document.getElementById(`edit-custom-q-${id}`);
+    const newText = ta ? ta.value.trim() : '';
+    if (!newText) { showToast('Question cannot be empty'); return; }
+    const qs = loadQuestions().map(q => q.id === id ? { ...q, text: newText } : q);
+    saveQuestions(qs);
+    editingCustomId = null;
+    renderQuestions();
+    showToast('✓ Question saved!');
   }
 
   function deleteQuestion(id) {
     saveQuestions(loadQuestions().filter(q => q.id !== id));
     renderQuestions();
+  }
+
+  // --- DAILY QUESTIONS LOGIC ---
+  let dailyTimeTab = 'today';
+  let dailyFilter = 'all';
+  let editingDailyId = null;
+
+  function loadDailyEdits() {
+    try {
+      const raw = localStorage.getItem(DAILY_EDITS_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch(e) { return {}; }
+  }
+
+  function saveDailyEdits(edits) {
+    try { localStorage.setItem(DAILY_EDITS_KEY, JSON.stringify(edits)); } catch(e) {}
+  }
+
+  function parseDotDate(dateStr) {
+    const parts = String(dateStr || '').split('.');
+    if (parts.length !== 3) return 0;
+    const [d, m, y] = parts.map(Number);
+    return new Date(y, m - 1, d).getTime();
+  }
+
+  function getTodayStartMs() {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  }
+
+  function getMergedDailyQuestions() {
+    const base = (typeof DAILY_QUESTIONS !== 'undefined') ? DAILY_QUESTIONS : [];
+    const edits = loadDailyEdits();
+    return base.map(item => {
+      const override = edits[item.id];
+      return override ? { ...item, ...override, isEdited: true } : { ...item, isEdited: false };
+    });
+  }
+
+  function formatDailyMessage(item) {
+    if (item.grantha === 'durga') {
+      return `🙏॥श्री स्वामी समर्थ॥🙏\n\nआजचा प्रश्न - No. ${item.seq} (${item.date}) - ${item.question}`;
+    }
+    return `🙏॥श्री स्वामी समर्थ॥🙏\nआजचा प्रश्न - No. ${item.seq} (${item.date}) - श्री स्वामी चरित्र सारामृत प्रश्नमंजुषा श्री स्वामी चरित्र सारामृत या ग्रंथात कै. विष्णू बळवंत थोरात यांनी वर्णन केल्याप्रमाणे - ${item.question}`;
+  }
+
+  function setDailyTimeTab(tab) {
+    dailyTimeTab = tab;
+    document.getElementById('dtime-today').classList.toggle('active', tab === 'today');
+    document.getElementById('dtime-prev').classList.toggle('active', tab === 'prev');
+    document.getElementById('dtime-future').classList.toggle('active', tab === 'future');
+    renderDailyQuestions();
+  }
+
+  function setDailyFilter(filter) {
+    dailyFilter = filter;
+    document.getElementById('filter-all').classList.toggle('active', filter === 'all');
+    document.getElementById('filter-durga').classList.toggle('active', filter === 'durga');
+    document.getElementById('filter-swami').classList.toggle('active', filter === 'swami');
+    renderDailyQuestions();
+  }
+
+  function renderDailyQuestions() {
+    const list = document.getElementById('daily-list');
+    const todayDot = getTodayDotFormatted();
+    const todayMs = getTodayStartMs();
+    const allItems = getMergedDailyQuestions();
+
+    const todayItems = allItems.filter(x => parseDotDate(x.date) === todayMs);
+    const prevItems = allItems.filter(x => parseDotDate(x.date) < todayMs)
+      .sort((a, b) => parseDotDate(b.date) - parseDotDate(a.date));
+    const futureItems = allItems.filter(x => parseDotDate(x.date) > todayMs)
+      .sort((a, b) => parseDotDate(a.date) - parseDotDate(b.date));
+
+    document.getElementById('dtime-today').textContent = `Today's Question (${todayItems.length})`;
+    document.getElementById('dtime-prev').textContent = `Previous Questions (${prevItems.length})`;
+    document.getElementById('dtime-future').textContent = `Future Questions (${futureItems.length})`;
+
+    let bucket = todayItems;
+    if (dailyTimeTab === 'prev') bucket = prevItems;
+    else if (dailyTimeTab === 'future') bucket = futureItems;
+
+    document.getElementById('filter-all').textContent = `सर्व (${bucket.length})`;
+    document.getElementById('filter-durga').textContent = `दूर्गा सप्तशती (${bucket.filter(x => x.grantha === 'durga').length})`;
+    document.getElementById('filter-swami').textContent = `स्वामी चरित्र (${bucket.filter(x => x.grantha === 'swami').length})`;
+
+    const items = (dailyFilter === 'all')
+      ? bucket
+      : bucket.filter(x => x.grantha === dailyFilter);
+
+    list.classList.toggle('single-view', items.length === 1);
+
+    if (!items.length) {
+      const emptyLabel = dailyTimeTab === 'today'
+        ? 'आजचा कोणताही प्रश्न नाही.'
+        : (dailyTimeTab === 'prev' ? 'मागील कोणतेही प्रश्न नाहीत.' : 'पुढील कोणतेही प्रश्न नाहीत.');
+      list.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">${emptyLabel}</div>`;
+      return;
+    }
+
+    list.innerHTML = items.map(item => {
+      const isToday = item.date === todayDot;
+      const isEditing = editingDailyId === item.id;
+      const fullMsg = formatDailyMessage(item);
+
+      return `
+      <div class="daily-card ${isToday ? 'is-today' : ''}">
+        <div class="daily-card-top">
+          <div class="daily-badges">
+            <span class="badge-grantha ${item.grantha === 'swami' ? 'swami' : ''}">${escapeHtml(item.granthaLabel)} • ${escapeHtml(item.adhyay)}</span>
+            <span class="badge-meta">No. ${escapeHtml(item.seq)} • ${escapeHtml(item.date)}</span>
+            ${isToday ? '<span class="badge-today">आजचा प्रश्न</span>' : ''}
+            ${item.isEdited ? '<span class="badge-edited">Edited</span>' : ''}
+          </div>
+          <div class="daily-actions">
+            <button class="edit-btn" onclick="startEditDaily('${escapeHtml(item.id)}')">Edit</button>
+            <button class="copy-btn" title="Copy formatted question" onclick="copyDailyQuestion('${escapeHtml(item.id)}', this)">
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+        </div>
+        ${isEditing ? `
+          <div class="daily-edit-form">
+            <div class="daily-edit-row">
+              <div>
+                <label>No.</label>
+                <input type="number" id="edit-seq-${escapeHtml(item.id)}" value="${escapeHtml(item.seq)}" min="1"/>
+              </div>
+              <div>
+                <label>Date (DD.MM.YYYY)</label>
+                <input type="text" id="edit-date-${escapeHtml(item.id)}" value="${escapeHtml(item.date)}" placeholder="12.12.2026"/>
+              </div>
+            </div>
+            <div>
+              <label>Question (Marathi)</label>
+              <textarea id="edit-q-${escapeHtml(item.id)}">${escapeHtml(item.question)}</textarea>
+            </div>
+            <div>
+              <label>Simple Answer (1-3 words)</label>
+              <input type="text" id="edit-ans-${escapeHtml(item.id)}" value="${escapeHtml(item.answer)}"/>
+            </div>
+            <div class="daily-edit-btns">
+              ${item.isEdited ? `<button class="reset-btn" onclick="resetDailyQuestion('${escapeHtml(item.id)}')">Reset</button>` : ''}
+              <button class="cancel-btn" onclick="cancelEditDaily()">Cancel</button>
+              <button class="save-btn" onclick="saveDailyQuestion('${escapeHtml(item.id)}')">Save</button>
+            </div>
+          </div>
+        ` : `
+          <div class="daily-msg">${escapeHtml(fullMsg)}</div>
+          <div class="daily-answer"><strong>उत्तर:</strong> ${escapeHtml(item.answer)}</div>
+        `}
+      </div>`;
+    }).join('');
+  }
+
+  function copyDailyQuestion(id, btn) {
+    const item = getMergedDailyQuestions().find(x => x.id === id);
+    if (!item) return;
+    copyText(btn, formatDailyMessage(item));
+  }
+
+  function startEditDaily(id) {
+    editingDailyId = (editingDailyId === id) ? null : id;
+    renderDailyQuestions();
+  }
+
+  function cancelEditDaily() {
+    editingDailyId = null;
+    renderDailyQuestions();
+  }
+
+  function saveDailyQuestion(id) {
+    const seqVal = document.getElementById(`edit-seq-${id}`).value.trim();
+    const dateVal = document.getElementById(`edit-date-${id}`).value.trim();
+    const qVal = document.getElementById(`edit-q-${id}`).value.trim();
+    const ansVal = document.getElementById(`edit-ans-${id}`).value.trim();
+
+    if (!seqVal || !dateVal || !qVal) {
+      showToast('Please fill No., Date and Question');
+      return;
+    }
+
+    const edits = loadDailyEdits();
+    edits[id] = {
+      seq: Number(seqVal) || seqVal,
+      date: dateVal,
+      question: qVal,
+      answer: ansVal
+    };
+    saveDailyEdits(edits);
+    editingDailyId = null;
+    renderDailyQuestions();
+    showToast('✓ Question saved!');
+  }
+
+  function resetDailyQuestion(id) {
+    const edits = loadDailyEdits();
+    delete edits[id];
+    saveDailyEdits(edits);
+    editingDailyId = null;
+    renderDailyQuestions();
+    showToast('✓ Restored default question');
   }
 
   let currentFinalText = '';
