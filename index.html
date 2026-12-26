@@ -481,10 +481,216 @@
       border-radius: 6px;
     }
 
+    /* POST TAB STYLES */
+    .post-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .post-card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      border: 1.5px solid rgba(255,107,0,0.18);
+      box-shadow: 0 4px 18px rgba(201,75,0,0.12);
+      padding: 14px 16px;
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .post-card::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+      background: linear-gradient(180deg, var(--saffron), var(--gold));
+    }
+
+    .post-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed rgba(255,107,0,0.22);
+    }
+
+    .post-card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--deep-orange);
+    }
+
+    .post-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .post-field-row {
+      background: rgba(255,248,238,0.8);
+      border: 1px solid rgba(255,107,0,0.15);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    .post-field-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .post-field-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .post-field-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--deep-orange);
+      margin-bottom: 3px;
+    }
+
+    .post-field-val {
+      font-size: 0.85rem;
+      color: var(--dark);
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .post-edit-box {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .post-edit-box input[type="text"],
+    .post-edit-box textarea {
+      width: 100%;
+      border: 1.5px solid rgba(255,107,0,0.3);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: 'Tiro Devanagari Marathi', serif;
+      font-size: 0.86rem;
+      color: var(--dark);
+      background: white;
+      outline: none;
+    }
+
+    .keep-en-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: #5c3a21;
+      cursor: pointer;
+      user-select: none;
+      width: fit-content;
+    }
+
+    .keep-en-toggle input[type="checkbox"] {
+      width: auto;
+      accent-color: var(--saffron);
+      cursor: pointer;
+    }
+
+    .post-edit-box textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .mr-hint {
+      font-size: 0.76rem;
+      color: #5c3a21;
+      background: rgba(255,179,71,0.18);
+      border-left: 3px solid var(--saffron);
+      border-radius: 6px;
+      padding: 5px 8px;
+      white-space: pre-wrap;
+      line-height: 1.4;
+    }
+
+    .post-preview-text {
+      font-size: 0.84rem;
+      color: #111b21;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #e7ffdb;
+      border: 1px solid #c6e8b5;
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+    }
+
+    .post-preview-text strong {
+      font-weight: 700;
+      color: #0b141a;
+    }
+
+    .post-preview-text a {
+      color: #027eb5;
+      text-decoration: underline;
+    }
+
+    .copy-post-btn {
+      padding: 7px 14px;
+      background: linear-gradient(135deg, var(--deep-orange), var(--saffron));
+      border: none;
+      border-radius: 9px;
+      color: white;
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 10px rgba(201,75,0,0.28);
+      transition: transform 0.15s ease;
+    }
+
+    .copy-post-btn:hover { transform: scale(1.03); }
+
+    @media (max-width: 820px) {
+      .post-grid { grid-template-columns: 1fr; }
+    }
+
+    .btn-icon {
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-icon svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
     @media (max-width: 600px) {
       .cards, .q-list, .daily-list { grid-template-columns: 1fr; }
       .daily-time-tabs { flex-wrap: wrap; }
       .tab-btn { font-size: 0.78rem; padding: 7px 4px; }
+      .btn-text { display: none; }
+      .btn-icon { display: inline-flex; }
+      .edit-btn, .save-btn, .cancel-btn, .reset-btn {
+        padding: 6px 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .copy-post-btn { padding: 7px 9px; }
     }
 
     .daily-edit-form {
@@ -628,7 +834,7 @@
   <div class="tabs">
     <button class="tab-btn active" id="tab-seva" onclick="switchTab('seva')">Seva Poll</button>
     <button class="tab-btn" id="tab-vishesh" onclick="switchTab('vishesh')">विशेष सेवा</button>
-    <button class="tab-btn" id="tab-question" onclick="switchTab('question')">Question</button>
+    <button class="tab-btn" id="tab-post" onclick="switchTab('post')">Post</button>
     <button class="tab-btn" id="tab-daily" onclick="switchTab('daily')">Daily Questions</button>
   </div>
 
@@ -805,21 +1011,30 @@
     </div>
   </div>
 
-  <!-- QUESTION PANEL -->
-  <div class="panel" id="panel-question">
-    <div class="q-subnav">
-      <button class="sub-btn active" id="sub-add-btn" onclick="switchSub('add')">Add Question</button>
-      <button class="sub-btn" id="sub-view-btn" onclick="switchSub('view')">View Questions</button>
-    </div>
-    <div class="sub-panel active" id="sub-add">
-      <div class="add-question-box">
-        <label>New Question</label>
-        <textarea id="new-q-input" placeholder="Type your question here..."></textarea>
-        <button class="btn-primary" onclick="addQuestion()">+ Add Question</button>
+  <!-- POST PANEL -->
+  <div class="panel" id="panel-post">
+    <div class="post-grid">
+      <div class="post-card">
+        <div class="post-card-header">
+          <span class="post-card-title">युवा प्रबोधन वर्ग माहिती (Edit in English or Marathi)</span>
+          <button class="reset-btn" id="post-reset-btn" title="Reset Default" aria-label="Reset Default" style="display:none; margin-right:0;" onclick="resetPostFields()">
+            <span class="btn-icon"><svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></span>
+            <span class="btn-text">Reset Default</span>
+          </button>
+        </div>
+        <div class="post-fields" id="post-fields"></div>
       </div>
-    </div>
-    <div class="sub-panel" id="sub-view">
-      <div class="q-list" id="q-list"></div>
+
+      <div class="post-card">
+        <div class="post-card-header">
+          <span class="post-card-title">Formatted Post Preview</span>
+          <button class="copy-post-btn" title="Copy Post" aria-label="Copy Post" onclick="copyPost(this)">
+            <svg viewBox="0 0 24 24" style="width:15px; height:15px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span class="btn-text">Copy Post</span>
+          </button>
+        </div>
+        <div class="post-preview-text" id="post-preview-text"></div>
+      </div>
     </div>
   </div>
 
@@ -841,45 +1056,12 @@
   </div>
 </div>
 
-<!-- MODAL -->
-<div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)">
-  <div class="modal">
-    <div class="modal-header">
-      <span class="modal-title">Set Question</span>
-      <button class="close-btn" onclick="closeModal()">×</button>
-    </div>
-    <div class="field-group">
-      <label>Sequence No.</label>
-      <input type="number" id="modal-seq" placeholder="e.g. 38" min="1"/>
-    </div>
-    <div class="field-group">
-      <label>Date</label>
-      <input type="date" id="modal-date"/>
-    </div>
-    <div class="field-group">
-      <label>Question</label>
-      <textarea id="modal-q" placeholder="Question text..."></textarea>
-    </div>
-    <button class="btn-primary" onclick="setQuestion()">✦ Set Question</button>
-    <hr class="modal-divider" style="margin: 20px 0; border: 0; border-top: 1px dashed #ccc;"/>
-    <div class="final-box" id="final-box">
-      <span class="final-label" style="font-size: 11px; color: var(--deep-orange); font-weight: bold;">Final Message</span>
-      <p class="final-text" id="final-text"></p>
-      <button class="copy-final-btn" onclick="copyFinal()">
-        <svg viewBox="0 0 24 24" style="width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2;"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        Copy Message
-      </button>
-    </div>
-  </div>
-</div>
-
 <div class="toast" id="toast"></div>
 
 <script src="questions.js"></script>
 <script>
-  const LS_KEY = 'swami_questions_v1';
   const DAILY_EDITS_KEY = 'daily_questions_edits_v1';
-  const FALLBACK_SEEDS = (typeof SEED_QUESTIONS !== 'undefined') ? SEED_QUESTIONS : [];
+  const POST_DATA_KEY = 'yuva_post_v1';
 
   function escapeHtml(str) {
     return String(str ?? '')
@@ -923,109 +1105,417 @@
   }
   // ----------------------
 
-  function loadQuestions() {
-    try {
-      const raw = localStorage.getItem(LS_KEY);
-      if (raw) return JSON.parse(raw);
-      const data = FALLBACK_SEEDS.map((q, i) => ({ id: Date.now() + i, text: q }));
-      saveQuestions(data);
-      return data;
-    } catch(e) { return []; }
-  }
-
-  function saveQuestions(arr) {
-    try { localStorage.setItem(LS_KEY, JSON.stringify(arr)); } catch(e) {}
-  }
-
   function switchTab(tab) {
     document.getElementById('tab-seva').classList.toggle('active', tab === 'seva');
     document.getElementById('tab-vishesh').classList.toggle('active', tab === 'vishesh');
-    document.getElementById('tab-question').classList.toggle('active', tab === 'question');
+    document.getElementById('tab-post').classList.toggle('active', tab === 'post');
     document.getElementById('tab-daily').classList.toggle('active', tab === 'daily');
     
     document.getElementById('panel-seva').classList.toggle('active', tab === 'seva');
     document.getElementById('panel-vishesh').classList.toggle('active', tab === 'vishesh');
-    document.getElementById('panel-question').classList.toggle('active', tab === 'question');
+    document.getElementById('panel-post').classList.toggle('active', tab === 'post');
     document.getElementById('panel-daily').classList.toggle('active', tab === 'daily');
     
-    if (tab === 'question') renderQuestions();
+    if (tab === 'post') renderPostTab();
     if (tab === 'daily') renderDailyQuestions();
   }
 
-  function switchSub(sub) {
-    document.getElementById('sub-add-btn').classList.toggle('active', sub === 'add');
-    document.getElementById('sub-view-btn').classList.toggle('active', sub === 'view');
-    document.getElementById('sub-add').classList.toggle('active', sub === 'add');
-    document.getElementById('sub-view').classList.toggle('active', sub === 'view');
-    if (sub === 'view') renderQuestions();
-  }
+  // --- POST TAB & ENGLISH TO MARATHI LOGIC ---
+  const DEFAULT_POST_DATA = {
+    date: '27 डिसेंबर  2026',
+    day: 'रविवार',
+    timing: 'संध्याकाळी 04:00 ते 06:00',
+    place: 'श्री. नरेंद्र पुरुषोत्तम चौधरी\n101, "पल्लवी पॅलेस" सोसायटी, गणेश नगर, श्री दत्तू जोशी टॉवरच्या माग, डोंबिवली (पश्चिम)',
+    outline: '🔸 श्री स्वामी स्तवन\n🔸 सामुदायिक प्रार्थना –  05 मिनिट\n🔸 मंत्र ऊर्जा – एक वरदान 🕉️\n🔸 मंत्र व स्तोत्र सामुदायिक जप व पठण आणि आध्यात्मिक व वैज्ञानिक महत्व. -⏱️ एकूण – 25 मिनिट\n🔸 ध्यानयोग व वेदविज्ञान – 05 मिनिट\n🔸 शिवसरोदय शास्त्र  - \n🔸 समारोप प्रार्थना '
+  };
 
-  function addQuestion() {
-    const inp = document.getElementById('new-q-input');
-    const text = inp.value.trim();
-    if (!text) { inp.focus(); return; }
-    const qs = loadQuestions();
-    qs.push({ id: Date.now(), text });
-    saveQuestions(qs);
-    inp.value = '';
-    showToast('✓ Question added!');
-  }
+  const POST_FIELD_META = [
+    { key: 'date', label: 'Date (दिनांक)', multiline: false },
+    { key: 'day', label: 'Day (वार)', multiline: false },
+    { key: 'timing', label: 'Timing (वेळ)', multiline: false },
+    { key: 'place', label: 'Place (स्थळ)', multiline: true },
+    { key: 'outline', label: 'Things to cover in Yuva Varg (रुपरेषा)', multiline: true }
+  ];
 
-  let editingCustomId = null;
-  function renderQuestions() {
-    const list = document.getElementById('q-list');
-    const qs = loadQuestions();
-    if (!qs.length) {
-      list.innerHTML = '<div class="empty-state">No questions added yet.</div>';
-      return;
+  const MR_WORD_DICT = {
+    sunday: 'रविवार', ravivar: 'रविवार', raviwar: 'रविवार',
+    monday: 'सोमवार', somvar: 'सोमवार', somwar: 'सोमवार',
+    tuesday: 'मंगळवार', mangalvar: 'मंगळवार', mangalwar: 'मंगळवार',
+    wednesday: 'बुधवार', budhvar: 'बुधवार', budhwar: 'बुधवार',
+    thursday: 'गुरुवार', guruvar: 'गुरुवार', guruwar: 'गुरुवार',
+    friday: 'शुक्रवार', shukravar: 'शुक्रवार', shukrawar: 'शुक्रवार',
+    saturday: 'शनिवार', shanivar: 'शनिवार', shaniwar: 'शनिवार',
+    january: 'जानेवारी', jan: 'जानेवारी',
+    february: 'फेब्रुवारी', feb: 'फेब्रुवारी',
+    march: 'मार्च', mar: 'मार्च',
+    april: 'एप्रिल', apr: 'एप्रिल',
+    may: 'मे',
+    june: 'जून', jun: 'जून',
+    july: 'जुलै', jul: 'जुलै',
+    august: 'ऑगस्ट', aug: 'ऑगस्ट',
+    september: 'सप्टेंबर', sep: 'सप्टेंबर', sept: 'सप्टेंबर',
+    october: 'ऑक्टोबर', oct: 'ऑक्टोबर',
+    november: 'नोव्हेंबर', nov: 'नोव्हेंबर',
+    december: 'डिसेंबर', dec: 'डिसेंबर',
+    morning: 'सकाळी', sakali: 'सकाळी', sakal: 'सकाळी',
+    afternoon: 'दुपारी', dupari: 'दुपारी', dupar: 'दुपारी',
+    evening: 'संध्याकाळी', sandhyakali: 'संध्याकाळी', sayankali: 'सायंकाळी', sandhya: 'संध्या',
+    night: 'रात्री', ratri: 'रात्री',
+    to: 'ते', te: 'ते', am: 'सकाळी', pm: 'संध्याकाळी',
+    min: 'मिनिट', mins: 'मिनिट', minute: 'मिनिट', minutes: 'मिनिट', minit: 'मिनिट', minite: 'मिनिट',
+    hour: 'तास', hours: 'तास', hr: 'तास', hrs: 'तास', tas: 'तास',
+    total: 'एकूण', ekun: 'एकूण',
+    shri: 'श्री', shree: 'श्री', sri: 'श्री', smt: 'सौ.', sau: 'सौ.',
+    society: 'सोसायटी', soc: 'सोसायटी', apartment: 'अपार्टमेंट', apt: 'अपार्टमेंट',
+    building: 'बिल्डिंग', bldg: 'बिल्डिंग', tower: 'टॉवर', complex: 'कॉम्प्लेक्स',
+    palace: 'पॅलेस', pallavi: 'पल्लवी', nagar: 'नगर', colony: 'कॉलनी', road: 'रोड', marg: 'मार्ग',
+    lane: 'गल्ली', galli: 'गल्ली', chowk: 'चौक', near: 'जवळ', javal: 'जवळ',
+    behind: 'मागे', mage: 'मागे', opposite: 'समोर', opp: 'समोर', samor: 'समोर',
+    floor: 'मजला', flat: 'फ्लॅट', room: 'रूम', mandal: 'मंडळ',
+    west: '(पश्चिम)', east: '(पूर्व)', paschim: 'पश्चिम', purva: 'पूर्व',
+    dombivli: 'डोंबिवली', dombivali: 'डोंबिवली', thane: 'ठाणे', kalyan: 'कल्याण',
+    mumbai: 'मुंबई', pune: 'पुणे', nashik: 'नाशिक', kendra: 'केंद्र',
+    mandir: 'मंदिर', temple: 'मंदिर', hall: 'हॉल', school: 'शाळा', college: 'महाविद्यालय',
+    swami: 'स्वामी', samarth: 'समर्थ', stavan: 'स्तवन',
+    prarthana: 'प्रार्थना', prayer: 'प्रार्थना', samudayik: 'सामुदायिक',
+    mantra: 'मंत्र', stotra: 'स्तोत्र', jap: 'जप', jaap: 'जप', chanting: 'जप',
+    pathan: 'पठण', recitation: 'पठण', paath: 'पाठ', dhyan: 'ध्यान', meditation: 'ध्यान',
+    dhyanyog: 'ध्यानयोग', vedvidnyan: 'वेदविज्ञान', vedvigyan: 'वेदविज्ञान',
+    urja: 'ऊर्जा', energy: 'ऊर्जा', ek: 'एक', vardan: 'वरदान',
+    aani: 'आणि', ani: 'आणि', and: 'आणि', va: 'व', or: 'किंवा', kinva: 'किंवा',
+    adhyatmik: 'आध्यात्मिक', spiritual: 'आध्यात्मिक',
+    vaidnyanik: 'वैज्ञानिक', scientific: 'वैज्ञानिक', mahatva: 'महत्व', importance: 'महत्व',
+    samarop: 'समारोप', closing: 'समारोप', aarti: 'आरती', geeta: 'गीता', gita: 'गीता',
+    shastra: 'शास्त्र', shivsaroday: 'शिवसरोदय', charcha: 'चर्चा', discussion: 'चर्चा',
+    margdarshan: 'मार्गदर्शन', guidance: 'मार्गदर्शन', prabodhan: 'प्रबोधन',
+    yuva: 'युवा', varg: 'वर्ग', sanskar: 'संस्कार', sanskruti: 'संस्कृती',
+    katha: 'कथा', story: 'कथा', upakram: 'उपक्रम', activity: 'उपक्रम',
+    khel: 'खेळ', games: 'खेळ', pranayam: 'प्राणायाम', yoga: 'योग', yog: 'योग',
+    abhyas: 'अभ्यास', study: 'अभ्यास', prashnottari: 'प्रश्नोत्तरी',
+    jyotish: 'ज्योतिष', jyotishshastra: 'ज्योतिषशास्त्र', astrology: 'ज्योतिषशास्त्र',
+    kundli: 'कुंडली', kundali: 'कुंडली', patrika: 'पत्रिका', janmapatrika: 'जन्मपत्रिका',
+    kadhane: 'काढणे', kadhne: 'काढणे', kaadhane: 'काढणे', kaadhaane: 'काढणे', kaadhne: 'काढणे',
+    kadhayche: 'काढायचे', kadhavi: 'काढावी',
+    vachan: 'वाचन', vaachan: 'वाचन', vachane: 'वाचणे', vaachane: 'वाचणे', vachne: 'वाचणे',
+    karne: 'करणे', karane: 'करणे', karave: 'करावे', kara: 'करा', karayche: 'करायचे',
+    bolne: 'बोलणे', bolane: 'बोलणे', likhne: 'लिहिणे', lihine: 'लिहिणे', likhane: 'लिहिणे',
+    aikne: 'ऐकणे', aikane: 'ऐकणे', baghne: 'बघणे', pahane: 'पाहणे', pahne: 'पाहणे',
+    samajne: 'समजणे', samajane: 'समजणे', samjavne: 'समजावणे', samajavane: 'समजावणे',
+    shikne: 'शिकणे', shikane: 'शिकणे', shikavne: 'शिकवणे', shikavane: 'शिकवणे',
+    vicharne: 'विचारणे', sangne: 'सांगणे', sangane: 'सांगणे',
+    dene: 'देणे', ghene: 'घेणे', yene: 'येणे', jane: 'जाणे', basne: 'बसणे', uthne: 'उठणे',
+    panchang: 'पंचांग', nakshatra: 'नक्षत्र', muhurt: 'मुहूर्त', muhurta: 'मुहूर्त',
+    rashi: 'राशी', graha: 'ग्रह', grah: 'ग्रह', dosh: 'दोष', nivaran: 'निवारण', upay: 'उपाय',
+    vastu: 'वास्तु', vastushastra: 'वास्तुशास्त्र', ayurved: 'आयुर्वेद', aayurved: 'आयुर्वेद',
+    puja: 'पूजा', pooja: 'पूजा', archana: 'अर्चना', abhishek: 'अभिषेक',
+    havan: 'हवन', yagya: 'यज्ञ', sankalp: 'संकल्प', prasad: 'प्रसाद', mahaprasad: 'महाप्रसाद',
+    parayan: 'पारायण', adhyaay: 'अध्याय', adhyay: 'अध्याय', shlok: 'श्लोक', ovya: 'ओव्या',
+    bhajan: 'भजन', kirtan: 'कीर्तन', pravachan: 'प्रवचन', seva: 'सेवा', stuti: 'स्तुती',
+    ganpati: 'गणपती', ganesh: 'गणेश', atharvashirsha: 'अथर्वशीर्ष',
+    hanuman: 'हनुमान', chalisa: 'चालीसा', ramraksha: 'रामरक्षा', rudra: 'रुद्र',
+    dnyan: 'ज्ञान', vidnyan: 'विज्ञान', dnyaneshwari: 'ज्ञानेश्वरी', dasbodh: 'दासबोध',
+    saptashati: 'सप्तशती', charitra: 'चरित्र', saramrut: 'सारामृत', anand: 'आनंद',
+    mangal: 'मंगळ', budh: 'बुध', guru: 'गुरु', shukra: 'शुक्र', shani: 'शनि',
+    rahu: 'राहू', ketu: 'केतू', surya: 'सूर्य', chandra: 'चंद्र',
+    sai: 'साई', krupa: 'कृपा', joshi: 'जोशी', chaudhari: 'चौधरी', choudhari: 'चौधरी',
+    patil: 'पाटील', kulkarni: 'कुलकर्णी', deshmukh: 'देशमुख',
+    purushottam: 'पुरुषोत्तम', narendra: 'नरेंद्र', nitin: 'नितीन', bhau: 'भाऊ',
+    new: 'नवीन', navin: 'नवीन', special: 'विशेष', vishesh: 'विशेष',
+    topic: 'विषय', vishay: 'विषय', introduction: 'परिचय', parichay: 'परिचय',
+    benefits: 'फायदे', fayde: 'फायदे', phayde: 'फायदे',
+    information: 'माहिती', mahiti: 'माहिती', question: 'प्रश्न', prashna: 'प्रश्न',
+    answer: 'उत्तर', uttar: 'उत्तर', answers: 'उत्तरे', quiz: 'प्रश्नमंजुषा',
+    with: 'सोबत', sobat: 'सोबत', for: 'साठी', sathi: 'साठी',
+    from: 'पासून', pasun: 'पासून', in: 'मध्ये', madhye: 'मध्ये',
+    about: 'बद्दल', baddal: 'बद्दल'
+  };
+
+  const MR_MONTHS_LIST = [
+    'जानेवारी', 'फेब्रुवारी', 'मार्च', 'एप्रिल', 'मे', 'जून',
+    'जुलै', 'ऑगस्ट', 'सप्टेंबर', 'ऑक्टोबर', 'नोव्हेंबर', 'डिसेंबर'
+  ];
+
+  function transliterateWordOffline(word) {
+    const w = word.toLowerCase();
+    const vowels = [
+      ['aa', 'आ', 'ा'], ['ai', 'ऐ', 'ै'], ['au', 'औ', 'ौ'], ['ou', 'औ', 'ौ'],
+      ['ee', 'ई', 'ी'], ['oo', 'ऊ', 'ू'], ['ae', 'ॲ', 'ॅ'], ['ao', 'ऑ', 'ॉ'],
+      ['a', 'अ', ''], ['i', 'इ', 'ि'], ['u', 'उ', 'ु'],
+      ['e', 'ए', 'े'], ['o', 'ओ', 'ो']
+    ];
+    const cons = [
+      ['ksh', 'क्ष'], ['dny', 'ज्ञ'], ['gny', 'ज्ञ'], ['shr', 'श्र'],
+      ['chh', 'छ'], ['kh', 'ख'], ['gh', 'घ'], ['ch', 'च'], ['jh', 'झ'],
+      ['th', 'थ'], ['dh', 'ध'], ['ph', 'फ'], ['bh', 'भ'], ['sh', 'श'],
+      ['ng', 'ं'], ['k', 'क'], ['g', 'ग'], ['c', 'क'], ['j', 'ज'],
+      ['t', 'त'], ['d', 'द'], ['n', 'न'], ['p', 'प'], ['f', 'फ'],
+      ['b', 'ब'], ['m', 'म'], ['y', 'य'], ['r', 'र'], ['l', 'ल'],
+      ['v', 'व'], ['w', 'व'], ['s', 'स'], ['h', 'ह'], ['z', 'झ'],
+      ['q', 'क'], ['x', 'क्स']
+    ];
+    let base = w, suffix = '';
+    if (w.length >= 5 && w.endsWith('ne') && !/[aeiou]ne$/.test(w)) {
+      base = w.slice(0, -2);
+      suffix = 'णे';
     }
-    list.innerHTML = qs.map(q => {
-      if (editingCustomId === q.id) {
-        return `
-        <div class="q-card" style="flex-direction:column; align-items:stretch;">
-          <textarea id="edit-custom-q-${q.id}" style="width:100%; min-height:80px; border:1.5px solid rgba(255,107,0,0.3); border-radius:8px; padding:8px; font-family:'Tiro Devanagari Marathi',serif; font-size:0.9rem;">${escapeHtml(q.text)}</textarea>
-          <div style="display:flex; gap:8px; justify-content:flex-end;">
-            <button class="cancel-btn" onclick="cancelEditCustom()">Cancel</button>
-            <button class="save-btn" onclick="saveEditCustom(${q.id})">Save</button>
-          </div>
-        </div>`;
+    let out = '', i = 0, prevCons = false, hadSyllable = false;
+    while (i < base.length) {
+      if (!prevCons && hadSyllable && base[i] === 'n' && i + 1 < base.length && 'kgcjtdpsh'.includes(base[i + 1])) {
+        out += 'ं';
+        i++;
+        continue;
       }
+      if (!prevCons && hadSyllable && base[i] === 'm' && i + 1 < base.length && 'pb'.includes(base[i + 1])) {
+        out += 'ं';
+        i++;
+        continue;
+      }
+      let matchedC = null;
+      for (const [pat, dev] of cons) {
+        if (base.startsWith(pat, i)) { matchedC = [pat, dev]; break; }
+      }
+      if (matchedC) {
+        if (prevCons) out += '्';
+        out += matchedC[1];
+        i += matchedC[0].length;
+        prevCons = true;
+        hadSyllable = true;
+        continue;
+      }
+      let matchedV = null;
+      for (const [pat, indep, matra] of vowels) {
+        if (base.startsWith(pat, i)) { matchedV = [pat, indep, matra]; break; }
+      }
+      if (matchedV) {
+        let matra = matchedV[2];
+        if (matchedV[0] === 'i' && i + 1 === base.length && !suffix && base.length >= 4) {
+          matra = 'ी';
+        }
+        out += prevCons ? matra : matchedV[1];
+        i += matchedV[0].length;
+        prevCons = false;
+        hadSyllable = true;
+        continue;
+      }
+      out += base[i];
+      i++;
+      prevCons = false;
+    }
+    return out + suffix;
+  }
+
+  function convertNumericDatesToMarathi(text) {
+    let res = text.replace(/\b(\d{4})[./-](\d{1,2})[./-](\d{1,2})\b/g, (_, y, m, d) => {
+      const mName = MR_MONTHS_LIST[Number(m) - 1];
+      return mName ? `${Number(d)} ${mName} ${y}` : _;
+    });
+    res = res.replace(/\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b/g, (_, d, m, y) => {
+      const mName = MR_MONTHS_LIST[Number(m) - 1];
+      return mName ? `${Number(d)} ${mName} ${y}` : _;
+    });
+    return res;
+  }
+
+  function convertToMarathiSync(text) {
+    let res = convertNumericDatesToMarathi(String(text ?? ''));
+    return res.replace(/[A-Za-z]+/g, word => {
+      const dictHit = MR_WORD_DICT[word.toLowerCase()];
+      return dictHit || transliterateWordOffline(word);
+    });
+  }
+
+  async function convertToMarathiSmart(text) {
+    let res = convertNumericDatesToMarathi(String(text ?? ''));
+    const tokens = res.split(/([A-Za-z]+)/);
+    const unknownWords = [];
+    for (let i = 0; i < tokens.length; i++) {
+      if (/^[A-Za-z]+$/.test(tokens[i])) {
+        const dictHit = MR_WORD_DICT[tokens[i].toLowerCase()];
+        if (dictHit) {
+          tokens[i] = dictHit;
+        } else {
+          unknownWords.push({ idx: i, word: tokens[i] });
+        }
+      }
+    }
+    if (unknownWords.length) {
+      await Promise.all(unknownWords.map(async entry => {
+        try {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 1500);
+          const url = `https://inputtools.google.com/request?text=${encodeURIComponent(entry.word)}&itc=mr-t-i0-und&num=1`;
+          const resp = await fetch(url, { signal: ctrl.signal });
+          clearTimeout(timer);
+          const json = await resp.json();
+          if (json && json[0] === 'SUCCESS' && json[1]?.[0]?.[1]?.[0]) {
+            tokens[entry.idx] = json[1][0][1][0];
+            return;
+          }
+        } catch(e) {}
+        tokens[entry.idx] = transliterateWordOffline(entry.word);
+      }));
+    }
+    return tokens.join('');
+  }
+
+  let editingPostKey = null;
+
+  function loadPostData() {
+    try {
+      const raw = localStorage.getItem(POST_DATA_KEY);
+      if (raw) return { ...DEFAULT_POST_DATA, ...JSON.parse(raw) };
+    } catch(e) {}
+    return { ...DEFAULT_POST_DATA };
+  }
+
+  function savePostData(data) {
+    try { localStorage.setItem(POST_DATA_KEY, JSON.stringify(data)); } catch(e) {}
+  }
+
+  function isPostEdited(data) {
+    return POST_FIELD_META.some(f => data[f.key] !== DEFAULT_POST_DATA[f.key]);
+  }
+
+  function formatPostMessage(data) {
+    return `*🙏॥ श्री स्वामी समर्थ ॥ 🙏*\n*🚩 अखिल भारतीय श्री स्वामी समर्थ गुरुपीठ त्र्यंबकेश्वर  जिल्हा नाशिक 🚩*\n*युवा प्रबोधन विभाग*\n━━━━━━━━━━━━━━━━━━\n*🌟 युवा प्रबोधन वर्ग 🌟*\n━━━━━━━━━━━━━━━━━━\nपरमपूज्य गुरुमाऊली यांच्या कृपाशीर्वादाने व आदरणीय श्री. नितीन भाऊ यांच्या मार्गदर्शनाखाली\n👉 12 ते 30 वयोगटातील सर्व युवक-युवतींसाठी सुवर्णसंधी!\n*दिनांक :* *${data.date}*\n*वार : ${data.day}*\n*⏰ वेळ : ${data.timing}*\n*📝 सूचना :* वर्गासाठी वही व पेन सोबत आणणे आवश्यक आहे.\n*📍 स्थळ :*\n${data.place}\n*📞 संपर्क :*\n7709015611 | 7709118711\n\nhttps://maps.app.goo.gl/QtKTQFKcWXBbH9QP6\n📌 युवा प्रबोधन वर्गाची रुपरेषा\n━━━━━━━━━━━━━━━━━━\n${data.outline}\n━━━━━━━━━━━━━━━━━━\n🚩 संस्कार – संस्कृती – चारित्र्य निर्माण – राष्ट्र निर्माण 🚩\n✨ सबसे बड़ा गुरु, गुरु से बड़ा गुरु का ध्यास \n🌸🌸🌸🌸🌸🌸🌸🌸🌸`;
+  }
+
+  function formatWhatsAppPreviewHtml(rawText) {
+    let html = escapeHtml(rawText);
+    html = html.replace(/\*([^\n*]+?)\*/g, '<strong>$1</strong>');
+    html = html.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+    return html;
+  }
+
+  const ICON_EDIT = '<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
+  const ICON_CLOSE = '<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+  const ICON_SAVE = '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
+  const ICON_RESET = '<svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>';
+
+  function btnIconLabel(iconSvg, label) {
+    return `<span class="btn-icon">${iconSvg}</span><span class="btn-text">${label}</span>`;
+  }
+
+  function renderPostTab() {
+    const data = loadPostData();
+    document.getElementById('post-reset-btn').style.display = isPostEdited(data) ? 'inline-flex' : 'none';
+    document.getElementById('post-preview-text').innerHTML = formatWhatsAppPreviewHtml(formatPostMessage(data));
+
+    const fieldsEl = document.getElementById('post-fields');
+    fieldsEl.innerHTML = POST_FIELD_META.map(meta => {
+      const val = data[meta.key];
+      const isEditing = editingPostKey === meta.key;
       return `
-      <div class="q-card">
-        <div class="q-card-text">${escapeHtml(q.text)}</div>
-        <button class="use-btn" onclick="openModal(${q.id})">Use</button>
-        <button class="edit-btn" onclick="startEditCustom(${q.id})">Edit</button>
-        <button class="delete-btn" onclick="deleteQuestion(${q.id})">
-          <svg viewBox="0 0 24 24" style="width:15px; height:15px; stroke:currentColor; fill:none; stroke-width:2;"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
-        </button>
+      <div class="post-field-row">
+        <div class="post-field-top">
+          <div class="post-field-info">
+            <div class="post-field-label">${escapeHtml(meta.label)}</div>
+            ${isEditing ? '' : `<div class="post-field-val">${escapeHtml(val)}</div>`}
+          </div>
+          <div class="daily-actions">
+            ${meta.key === 'outline' ? `
+              <button class="edit-btn" title="Copy 🔸" onclick="copyText(this, '🔸')">🔸</button>
+              <button class="copy-btn" title="Copy Things to cover" onclick="copyPostField('${meta.key}', this)">
+                <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            ` : ''}
+            <button class="edit-btn" title="${isEditing ? 'Close' : 'Edit'}" aria-label="${isEditing ? 'Close' : 'Edit'}" onclick="startEditPostField('${meta.key}')">${btnIconLabel(isEditing ? ICON_CLOSE : ICON_EDIT, isEditing ? 'Close' : 'Edit')}</button>
+          </div>
+        </div>
+        ${isEditing ? `
+          <div class="post-edit-box">
+            ${meta.multiline
+              ? `<textarea id="post-input-${meta.key}" oninput="updatePostMrHint('${meta.key}')">${escapeHtml(val)}</textarea>`
+              : `<input type="text" id="post-input-${meta.key}" value="${escapeHtml(val)}" oninput="updatePostMrHint('${meta.key}')"/>`
+            }
+            <label class="keep-en-toggle">
+              <input type="checkbox" id="post-keep-en-${meta.key}" ${/[A-Za-z]/.test(val) ? 'checked' : ''} onchange="updatePostMrHint('${meta.key}')"/>
+              Keep in English (don't convert to Marathi)
+            </label>
+            <div class="mr-hint" id="post-hint-${meta.key}" style="display:none;"></div>
+            <div class="daily-edit-btns">
+              ${val !== DEFAULT_POST_DATA[meta.key] ? `<button class="reset-btn" title="Reset" aria-label="Reset" onclick="resetSinglePostField('${meta.key}')">${btnIconLabel(ICON_RESET, 'Reset')}</button>` : ''}
+              <button class="cancel-btn" title="Cancel" aria-label="Cancel" onclick="cancelEditPostField()">${btnIconLabel(ICON_CLOSE, 'Cancel')}</button>
+              <button class="save-btn" title="Save" aria-label="Save" onclick="savePostField('${meta.key}')">${btnIconLabel(ICON_SAVE, 'Save')}</button>
+            </div>
+          </div>
+        ` : ''}
       </div>`;
     }).join('');
   }
 
-  function startEditCustom(id) {
-    editingCustomId = id;
-    renderQuestions();
+  function startEditPostField(key) {
+    editingPostKey = (editingPostKey === key) ? null : key;
+    renderPostTab();
+    if (editingPostKey) {
+      const inp = document.getElementById(`post-input-${key}`);
+      if (inp) inp.focus();
+    }
   }
 
-  function cancelEditCustom() {
-    editingCustomId = null;
-    renderQuestions();
+  function cancelEditPostField() {
+    editingPostKey = null;
+    renderPostTab();
   }
 
-  function saveEditCustom(id) {
-    const ta = document.getElementById(`edit-custom-q-${id}`);
-    const newText = ta ? ta.value.trim() : '';
-    if (!newText) { showToast('Question cannot be empty'); return; }
-    const qs = loadQuestions().map(q => q.id === id ? { ...q, text: newText } : q);
-    saveQuestions(qs);
-    editingCustomId = null;
-    renderQuestions();
-    showToast('✓ Question saved!');
+  function updatePostMrHint(key) {
+    const inp = document.getElementById(`post-input-${key}`);
+    const hint = document.getElementById(`post-hint-${key}`);
+    const keepEn = document.getElementById(`post-keep-en-${key}`);
+    if (!inp || !hint) return;
+    if (keepEn && keepEn.checked) {
+      hint.style.display = 'none';
+      return;
+    }
+    const raw = inp.value;
+    if (/[A-Za-z]/.test(raw) || /\b\d{1,4}[./-]\d{1,2}[./-]\d{1,4}\b/.test(raw)) {
+      hint.style.display = 'block';
+      hint.textContent = 'मराठीत सेव्ह होईल: ' + convertToMarathiSync(raw);
+    } else {
+      hint.style.display = 'none';
+    }
   }
 
-  function deleteQuestion(id) {
-    saveQuestions(loadQuestions().filter(q => q.id !== id));
-    renderQuestions();
+  async function savePostField(key) {
+    const inp = document.getElementById(`post-input-${key}`);
+    const keepEn = document.getElementById(`post-keep-en-${key}`);
+    if (!inp) return;
+    const raw = inp.value.trim();
+    if (!raw) { showToast('Field cannot be empty'); return; }
+    const keepEnglish = Boolean(keepEn && keepEn.checked);
+    const finalVal = keepEnglish ? raw : await convertToMarathiSmart(raw);
+    const data = loadPostData();
+    data[key] = finalVal;
+    savePostData(data);
+    editingPostKey = null;
+    renderPostTab();
+    showToast(keepEnglish ? '✓ Saved in English!' : '✓ मराठीत सेव्ह केले!');
+  }
+
+  function resetSinglePostField(key) {
+    const data = loadPostData();
+    data[key] = DEFAULT_POST_DATA[key];
+    savePostData(data);
+    editingPostKey = null;
+    renderPostTab();
+    showToast('✓ Default restored');
+  }
+
+  function resetPostFields() {
+    try { localStorage.removeItem(POST_DATA_KEY); } catch(e) {}
+    editingPostKey = null;
+    renderPostTab();
+    showToast('✓ All fields reset');
+  }
+
+  function copyPostField(key, btn) {
+    const data = loadPostData();
+    copyText(btn, data[key] || '');
+  }
+
+  function copyPost(btn) {
+    const text = formatPostMessage(loadPostData());
+    copyText(btn, text);
   }
 
   // --- DAILY QUESTIONS LOGIC ---
@@ -1141,7 +1631,7 @@
             ${item.isEdited ? '<span class="badge-edited">Edited</span>' : ''}
           </div>
           <div class="daily-actions">
-            <button class="edit-btn" onclick="startEditDaily('${escapeHtml(item.id)}')">Edit</button>
+            <button class="edit-btn" title="${isEditing ? 'Close' : 'Edit'}" aria-label="${isEditing ? 'Close' : 'Edit'}" onclick="startEditDaily('${escapeHtml(item.id)}')">${btnIconLabel(isEditing ? ICON_CLOSE : ICON_EDIT, isEditing ? 'Close' : 'Edit')}</button>
             <button class="copy-btn" title="Copy formatted question" onclick="copyDailyQuestion('${escapeHtml(item.id)}', this)">
               <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             </button>
@@ -1168,9 +1658,9 @@
               <input type="text" id="edit-ans-${escapeHtml(item.id)}" value="${escapeHtml(item.answer)}"/>
             </div>
             <div class="daily-edit-btns">
-              ${item.isEdited ? `<button class="reset-btn" onclick="resetDailyQuestion('${escapeHtml(item.id)}')">Reset</button>` : ''}
-              <button class="cancel-btn" onclick="cancelEditDaily()">Cancel</button>
-              <button class="save-btn" onclick="saveDailyQuestion('${escapeHtml(item.id)}')">Save</button>
+              ${item.isEdited ? `<button class="reset-btn" title="Reset" aria-label="Reset" onclick="resetDailyQuestion('${escapeHtml(item.id)}')">${btnIconLabel(ICON_RESET, 'Reset')}</button>` : ''}
+              <button class="cancel-btn" title="Cancel" aria-label="Cancel" onclick="cancelEditDaily()">${btnIconLabel(ICON_CLOSE, 'Cancel')}</button>
+              <button class="save-btn" title="Save" aria-label="Save" onclick="saveDailyQuestion('${escapeHtml(item.id)}')">${btnIconLabel(ICON_SAVE, 'Save')}</button>
             </div>
           </div>
         ` : `
@@ -1230,45 +1720,11 @@
     showToast('✓ Restored default question');
   }
 
-  let currentFinalText = '';
-  function openModal(qId) {
-    const q = loadQuestions().find(x => x.id === qId);
-    if (!q) return;
-    document.getElementById('modal-q').value = q.text;
-    document.getElementById('modal-seq').value = '';
-    document.getElementById('modal-date').value = new Date().toISOString().split('T')[0];
-    document.getElementById('final-box').classList.remove('show');
-    document.getElementById('modal-overlay').classList.add('open');
-  }
-
-  function closeModal() { document.getElementById('modal-overlay').classList.remove('open'); }
-  function closeModalOutside(e) { if (e.target === document.getElementById('modal-overlay')) closeModal(); }
-
-  function setQuestion() {
-    const seq = document.getElementById('modal-seq').value.trim();
-    const date = document.getElementById('modal-date').value;
-    const q = document.getElementById('modal-q').value.trim();
-    if (!seq || !date || !q) { alert('Please fill in all fields.'); return; }
-
-    const [y, m, d] = date.split('-');
-    const dateDev = `${d}.${m}.${y}`.replace(/[0-9]/g, d => '०१२३४५६७८९'[+d]);
-    const final = `*॥श्री स्वामी समर्थ॥*\n*आजचा प्रश्न - No. ${seq}(${dateDev}) - श्री स्वामी चरित्र सारामृत प्रश्नमंजुषा*\n${q}`;
-
-    currentFinalText = final;
-    document.getElementById('final-text').textContent = final;
-    document.getElementById('final-box').classList.add('show');
-  }
-
   function copyText(btn, text) {
     navigator.clipboard.writeText(text);
     btn.classList.add('copied');
     setTimeout(() => btn.classList.remove('copied'), 2000);
     showToast('✓ Copied!');
-  }
-
-  function copyFinal() {
-    navigator.clipboard.writeText(currentFinalText);
-    showToast('✓ Message copied!');
   }
 
   function showToast(msg) {
